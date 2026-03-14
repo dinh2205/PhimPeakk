@@ -24,6 +24,9 @@
             <a href="#">Series</a>
         </nav>
 
+        <input type="text" id="search" placeholder="Search anime...">
+    <div id="search-result"></div>
+
         <!-- nút login -->
         <label for="openLogin" class="btn-login">Login</label>
     </header>
@@ -52,7 +55,7 @@
   				thông tin chi tiết về các bộ phim yêu thích của bạn.
 				</p>
 
-            <a href="movie.html" alt="movie"><button class="btn-watch">Xem Phim Ngay</button></a>
+            <a href="Movie.html" alt="movie"><button class="btn-watch">Xem Phim Ngay</button></a>
         </div>
 
 
@@ -199,23 +202,81 @@ function toggleSound(){
 </script>
 
 <script>
-document.addEventListener("click", function(e){
+document.addEventListener("click",(e)=>{
+for(let i=0;i<12;i++){
 
-const star = document.createElement("div");
-star.className = "star";
+const spark = document.createElement("div");
+spark.className = "spark";
 
-star.style.left = e.clientX + "px";
-star.style.top = e.clientY + "px";
+spark.style.left = e.clientX + "px";
+spark.style.top = e.clientY + "px";
 
-document.body.appendChild(star);
+let x = (Math.random()-0.5)*120;
+let y = (Math.random()-0.5)*120;
+
+spark.style.setProperty("--x", x + "px");
+spark.style.setProperty("--y", y + "px");
+
+/* 🌈 random màu cầu vồng */
+spark.style.background = `hsl(${Math.random()*360},100%,50%)`;
+
+document.body.appendChild(spark);
 
 setTimeout(()=>{
-star.remove();
-},600);
+spark.remove();
+},800);
 
+}
 });
 </script>
 
 
+<script>
+
+const movies = [
+{title:"Naruto The Movie", link:"naruto/naruto.html", img:"asset/naruto.jpg"},
+{title:"Naruto The Movie 2", link:"naruto/naruto1.html", img:"asset/naruto1.jpg"},
+{title:"Dragon Ball Movie", link:"Dargonball/dargonball.html", img:"asset/dargonball.jpg"},
+{title:"Dragon Ball Movie 2", link:"Dargonball/dargonball1.html", img:"asset/dargonball1.jpg"},
+{title:"Solo Leveling", link:"Sololeveling/solo.html", img:"asset/solo.jpg"},
+{title:"Solo Leveling 2", link:"Sololeveling/solo1.html", img:"asset/solo1.jpg"},
+{title:"Attack On Titan", link:"Titan/titan.html", img:"asset/attack.jpg"}
+];
+
+const search = document.getElementById("search");
+const result = document.getElementById("search-result");
+
+search.addEventListener("keyup",()=>{
+
+let keyword = search.value.toLowerCase();
+result.innerHTML="";
+
+/* nếu chưa gõ gì thì không hiện */
+if(keyword.trim() === ""){
+    result.innerHTML="";
+    return;
+}
+
+movies.forEach(movie=>{
+
+if(movie.title.toLowerCase().includes(keyword)){
+
+result.innerHTML += `
+<div class="search-item">
+<a href="${movie.link}">
+<img src="${movie.img}" width="40">
+${movie.title}
+</a>
+</div>
+`;
+
+}
+
+});
+
+});
+
+
+</script>
 
 </html>

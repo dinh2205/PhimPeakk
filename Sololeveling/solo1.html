@@ -135,7 +135,8 @@ thợ săn mạnh nhất và khám phá bí mật của hệ thống.
 
     </section>
 
-
+<!-- nhân vật bay -->
+<img src="../asset/sololive.jpg" class="character">
 
 
     <div class="login-modal">
@@ -206,6 +207,34 @@ function closeTrailer() {
 </script>
 
 
+
+<script>
+document.addEventListener("click",(e)=>{
+
+for(let i=0;i<12;i++){
+
+const spark = document.createElement("div");
+spark.className = "spark";
+
+spark.style.left = e.clientX + "px";
+spark.style.top = e.clientY + "px";
+
+let x = (Math.random()-0.5)*120;
+let y = (Math.random()-0.5)*120;
+
+spark.style.setProperty("--x", x + "px");
+spark.style.setProperty("--y", y + "px");
+
+document.body.appendChild(spark);
+
+setTimeout(()=>{
+spark.remove();
+},800);
+
+}
+
+});
+</script>
 
 
 
